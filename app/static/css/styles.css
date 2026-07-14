@@ -1,0 +1,199 @@
+:root {
+    color-scheme: light;
+    --app-bg: #f4f7fb;
+    --app-surface: #ffffff;
+    --app-primary: #123b7a;
+    --app-primary-soft: #e7eefc;
+    --app-border: #dbe4f3;
+    --app-border-strong: #c6d2e8;
+    --app-text: #1f2937;
+    --app-muted: #667085;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.app-shell {
+    background:
+        radial-gradient(circle at top left, rgba(18, 59, 122, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(8, 145, 178, 0.08), transparent 24%),
+        linear-gradient(180deg, #f7f9fc 0%, #eef3fb 100%);
+    color: var(--app-text);
+    min-height: 100vh;
+}
+
+.app-navbar {
+    background: linear-gradient(135deg, #0d2857 0%, #173f7f 100%);
+    box-shadow: 0 10px 25px rgba(15, 47, 99, 0.18);
+}
+
+.app-card {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border) !important;
+    border-radius: 1.15rem;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+}
+
+.app-textarea {
+    min-height: 320px;
+    resize: vertical;
+    border-radius: 1rem;
+    border-color: var(--app-border-strong);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.app-textarea:focus {
+    border-color: rgba(18, 59, 122, 0.55);
+    box-shadow: 0 0 0 0.25rem rgba(18, 59, 122, 0.12);
+}
+
+.hero-panel {
+    background: linear-gradient(135deg, rgba(18, 59, 122, 0.08), rgba(255, 255, 255, 0.82));
+    border: 1px solid rgba(219, 228, 243, 0.9);
+    border-radius: 1.4rem;
+    padding: 1.25rem;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.05);
+}
+
+.hero-copy .eyebrow {
+    color: var(--app-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-copy .lead {
+    max-width: 62ch;
+}
+
+.stats-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 1.1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--app-border);
+}
+
+.stat-label {
+    color: var(--app-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.1rem;
+}
+
+.stat-value {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--app-text);
+}
+
+.loading-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, var(--app-primary-soft), #f8fbff);
+    border: 1px solid var(--app-border);
+}
+
+.task-table-wrap {
+    border-radius: 1rem;
+    border: 1px solid var(--app-border);
+    overflow: hidden;
+    background: #fff;
+}
+
+.task-table thead th {
+    background: #f8fafc;
+    color: #475467;
+    font-size: 0.77rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--app-border) !important;
+    padding: 0.95rem 0.9rem;
+}
+
+.task-table tbody td {
+    padding: 0.9rem;
+    border-top: 1px solid rgba(219, 228, 243, 0.6);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem !important;
+    background: linear-gradient(180deg, #fff 0%, #fafcff 100%);
+}
+
+.priority-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table thead th {
+    color: #5b6472;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-width: 1px;
+}
+
+.table tbody td {
+    vertical-align: top;
+}
+
+.priority-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.alert {
+    border-radius: 0.95rem;
+}
+
+.form-text {
+    color: var(--app-muted);
+}
+
+@media (max-width: 767.98px) {
+    .hero-panel {
+        padding: 1rem;
+    }
+
+    .app-textarea {
+        min-height: 240px;
+    }
+
+    .task-table tbody td,
+    .task-table thead th {
+        padding: 0.75rem 0.6rem;
+    }
+}

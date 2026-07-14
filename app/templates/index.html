@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero-panel mb-4 mb-lg-5">
+    <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-8">
+            <div class="hero-copy">
+                <p class="eyebrow mb-2">Local AI meeting assistant</p>
+                <h1 class="display-6 fw-semibold mb-3">Turn noisy meeting notes into a clean task list.</h1>
+                    <p class="lead text-secondary mb-0">
+                    Paste raw notes, extract action items with the Groq API, and review the output in a structured table.
+                </p>
+            </div>
+        </div>
+                    <div class="stat-value text-truncate">{{ model_name }}</div>
+            <div class="stats-card">
+                <div>
+                    <div class="stat-label">Backend</div>
+                    <div class="stat-value">FastAPI + Groq</div>
+                </div>
+                <div>
+                    <div class="stat-label">Model</div>
+                    <div class="stat-value text-truncate">{{ model_name }}</div>
+                </div>
+                <div>
+                    <div class="stat-label">Output</div>
+                    <div class="stat-value">JSON tasks</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4 align-items-start">
+    <div class="col-12 col-xl-7">
+        <div class="card shadow-sm border-0 app-card h-100">
+            <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+                    <div>
+                        <h2 class="h4 mb-2">Meeting Notes</h2>
+                        <p class="text-secondary mb-0">Add messy notes, standup summaries, or meeting minutes. The extractor returns structured tasks only.</p>
+                    </div>
+                    <span class="badge rounded-pill text-bg-primary align-self-start">JSON ready</span>
+                </div>
+
+                <form id="extract-form" class="mt-4" novalidate>
+                    <label for="meeting-notes" class="form-label fw-semibold">Meeting Notes</label>
+                    <textarea
+                        id="meeting-notes"
+                        class="form-control form-control-lg app-textarea"
+                        maxlength="{{ max_notes_chars|default(12000) }}"
+                        placeholder="Example: Alice will prepare the client deck by Friday. Bob should review the budget and send feedback tomorrow."
+                        aria-describedby="notes-help notes-counter"
+                    ></textarea>
+                    <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+                        <div id="notes-help" class="form-text">Tip: include names, deadlines, and action verbs for better extraction.</div>
+                        <div class="form-text" id="notes-counter">0 / {{ max_notes_chars|default(12000) }} characters</div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary btn-lg px-4 d-inline-flex align-items-center gap-2" id="extract-button">
+                            <span class="button-label">Extract Tasks</span>
+                            <span class="spinner-border spinner-border-sm d-none" id="extract-spinner" role="status" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-lg" id="load-sample-button">Load Sample Notes</button>
+                        <button type="button" class="btn btn-link btn-lg text-decoration-none" id="clear-button">Clear</button>
+                    </div>
+                </form>
+
+                <div class="alert alert-danger mt-4 d-none" id="error-alert" role="alert"></div>
+                <div class="alert alert-success mt-4 d-none" id="success-alert" role="alert"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-5">
+        <div class="card shadow-sm border-0 app-card h-100">
+            <div class="card-body p-4 p-lg-5 d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h2 class="h5 mb-1">Extracted Tasks</h2>
+                        <p class="text-secondary mb-0">Validated backend output appears here.</p>
+                    </div>
+                    <span class="badge text-bg-secondary" id="task-count">0 tasks</span>
+                </div>
+
+                <div class="loading-panel d-none" id="loading-panel" aria-live="polite">
+                    <div class="spinner-border text-primary" role="status" aria-hidden="true"></div>
+                    <div>
+                        <div class="fw-semibold">Extracting tasks...</div>
+                        <div class="text-secondary small">Calling the Groq API and validating the response.</div>
+                    </div>
+                </div>
+
+                <div class="table-responsive task-table-wrap">
+                    <table class="table align-middle mb-0 task-table">
+                        <thead>
+                            <tr>
+                                <th>Task Name</th>
+                                <th>Assignee</th>
+                                <th>Priority</th>
+                                <th>Deadline</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body">
+                            <tr>
+                                <td colspan="4" class="empty-state text-secondary">No tasks extracted yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
